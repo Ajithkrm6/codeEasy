@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Every colour in the app comes from here. Change --brand to re-theme it. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8f8fb, #09090d);
+  --surface: light-dark(#ffffff, #121219);
+  --raised: light-dark(#f1f1f6, #1c1c26);
+  --ink: light-dark(#0e0e1a, #f4f4f8);
+  --mute: light-dark(#5a5a70, #a2a2b8);
+  --line: light-dark(#e4e4ed, #272734);
+  --brand: light-dark(#4f46e5, #98a0ff);
+  --brand-solid: light-dark(#4f46e5, #5a52ec);
+  --brand-soft: light-dark(#eeeefe, #1e1d42);
+  --ok: light-dark(#047857, #4ade9f);
+  --ok-soft: light-dark(#e3f8ee, #0d2f22);
+  --bad: light-dark(#c81e3a, #ff8b9c);
+  --bad-soft: light-dark(#fdebee, #3a121b);
+  --basic: light-dark(#0369a1, #4cc3ff);
+  --intermediate: light-dark(#7c3aed, #b79bff);
+  --advanced: light-dark(#c2410c, #ff9d5c);
+  --ready: light-dark(#047857, #4ade9f);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-solid: var(--brand-solid);
+  --color-brand-soft: var(--brand-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-acc: var(--acc);
+  --color-night: #0e0e1a;
+  --shadow-card: 0 1px 2px #0e0e1a0a, 0 8px 24px -12px #0e0e1a1a;
+  --animate-pop: pop .35s .75s backwards;
+  --animate-fly: fly .95s cubic-bezier(.5, 0, .3, 1) both;
+  --animate-dash: dash .7s linear infinite;
+  --animate-travel: travel 3.6s cubic-bezier(.6, 0, .3, 1) infinite;
+}
+
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes dash { to { stroke-dashoffset: -11; } }
+@keyframes fly {
+  0% { offset-distance: 0%; opacity: 0; scale: .5; }
+  15%, 85% { opacity: 1; scale: 1; }
+  100% { offset-distance: 100%; opacity: 0; scale: .6; }
+}
+@keyframes travel {
+  0% { top: 0; opacity: 0; }
+  20%, 60% { opacity: 1; }
+  80%, 100% { top: 100%; opacity: 0; }
+}
+
+@layer base {
+  html { scroll-padding-top: 80px; }
+  body { background: var(--bg); color: var(--ink); overflow-x: clip; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { letter-spacing: -.02em; text-wrap: balance; }
+  button, summary, label:has(input[type="radio"]) { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  code, pre, textarea { font-variant-ligatures: none; }
+}
+
+/* Code colours, always on a dark panel */
+.t-c { color: #8b8ba7; }
+.t-s { color: #7ee2b8; }
+.t-k { color: #b3a6ff; }
+.t-n { color: #ffb86b; }
+.t-g { color: #7dd3fc; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Plain look for the pages learners build */
+@layer components {
+  .preview { overflow-wrap: anywhere; }
+  .preview :is(h1, h2, h3) { font-weight: 600; line-height: 1.2; margin-block: 4px 8px; }
+  .preview h1 { font-size: 26px; } .preview h2 { font-size: 21px; } .preview h3 { font-size: 18px; }
+  .preview p { margin-block: 6px; }
+  .preview :is(ul, ol) { padding-left: 22px; margin-block: 6px; } .preview ul { list-style: disc; } .preview ol { list-style: decimal; }
+  .preview button { min-height: 38px; padding: 4px 14px; margin: 3px 6px 3px 0; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); font-weight: 500; }
+  .preview button:hover:not(:disabled) { border-color: var(--brand); } .preview button:disabled { opacity: .5; }
+  .preview :is(input:not([type="checkbox"], [type="radio"]), textarea, select) { min-height: 40px; max-width: 100%; padding: 4px 12px; margin: 3px 6px 3px 0; border-radius: 8px; border: 1px solid var(--mute); background: var(--bg); font-size: 16px; }
+  .preview small { color: var(--mute); }
+}

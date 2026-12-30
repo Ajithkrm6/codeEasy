@@ -1,0 +1,83 @@
+// Question: [lessonId, question, code or null, [correct, ...wrong], explanation]
+export default {
+  jsReady: {
+    min: 18,
+    questions: [
+      ['js-arrow', 'What does this print?', `const half = n => { n / 2 };\nconsole.log(half(10));`, ['undefined', '5', '10'], 'With curly braces, you have to write return. Without braces, the result comes back by itself.'],
+      ['js-arrow', 'You want to run save only on the click. What do you hand over?', null, ['button.addEventListener("click", save)', 'button.addEventListener("click", save())', 'button.addEventListener("click", "save")'], 'save is the function itself. save() runs it at once.'],
+      ['js-spread', 'What is in b?', `const a = { city: "Pune", age: 20 };\nconst b = { ...a, city: "Delhi" };`, ['{ city: "Delhi", age: 20 }', '{ city: "Pune", age: 20 }', '{ city: "Delhi" }'], 'First everything is copied, and then city is replaced. a stays as it was.'],
+      ['js-modules', 'A file contains: export const tax = 5. How do you import it?', null, ['import { tax } from "./price.js"', 'import tax from "./price.js"', 'import "tax" from "./price.js"'], 'Things that are shared by name need braces. Without braces, you get the default export.'],
+      ['js-package', 'You copied a project without node_modules. What do you type?', null, ['npm install', 'npm run dev', 'npm init'], 'npm reads package.json and downloads everything on the list.'],
+      ['js-package', 'Where does npm look when you type npm run dev?', null, ['Under scripts in package.json', 'Under dependencies in package.json', 'In the folder src'], 'dev is a short name. The real command stands under scripts.'],
+      ['js-versions', 'The rule is ^19.3.1. Which version may npm not install?', null, ['20.0.0', '19.4.0', '19.3.2'], 'The sign ^ allows everything below the next first number.'],
+      ['js-module-type', 'Which line lets you use import in ordinary .js files?', null, ['"type": "module"', '"main": "module"', '"import": true'], 'It tells Node.js to read every .js file the modern way, so you don’t need .mjs.'],
+    ],
+    task: {
+      title: 'A cart without changing the old one',
+      task: 'Write three arrow functions. `add(cart, item)` returns a new list with the item at the end. `remove(cart, id)` returns a new list without the item with this id. `total(cart)` returns the sum of all prices. The old cart must never change.',
+      starter: `const add = (cart, item) => cart;\nconst remove = (cart, id) => cart;\nconst total = cart => 0;\n\nconst cart = [{ id: 1, price: 100 }];\nconsole.log(add(cart, { id: 2, price: 50 }));`,
+      solution: `const add = (cart, item) => [...cart, item];\nconst remove = (cart, id) => cart.filter(item => item.id !== id);\nconst total = cart => cart.reduce((sum, item) => sum + item.price, 0);\n\nconst cart = [{ id: 1, price: 100 }];\nconsole.log(add(cart, { id: 2, price: 50 }));`,
+      tests: [['add gives a longer list', 'eq(add([{ id: 1, price: 5 }], { id: 2, price: 7 }), [{ id: 1, price: 5 }, { id: 2, price: 7 }])'], ['remove takes the right one', 'eq(remove([{ id: 1, price: 5 }, { id: 2, price: 7 }], 1), [{ id: 2, price: 7 }])'], ['total adds the prices', 'total([{ price: 5 }, { price: 7 }]) === 12 && total([]) === 0'], ['The old cart is unchanged', '(() => { const c = [{ id: 1, price: 5 }]; add(c, { id: 2, price: 1 }); remove(c, 1); return c.length === 1; })()']],
+    },
+  },
+  tools: {
+    min: 18,
+    questions: [
+      ['dbg-method', 'A total is wrong. The sum in the middle of the function is right. Where is the mistake?', null, ['After this point', 'Before this point', 'In another file'], 'Up to the middle, everything is right. So the first wrong value comes later.'],
+      ['dbg-method', 'What do you do first when a bug appears?', null, ['Make it happen again', 'Change the line that looks wrong', 'Install the newest version'], 'Only if you can repeat it can you know whether your correction helped.'],
+      ['dbg-errors', 'What is undefined here?', `TypeError: Cannot read properties of undefined (reading 'price')\n    at Row (Row.jsx:4:20)`, ['The part before .price', 'price', 'Row'], 'We asked something for its price, but that something was undefined.'],
+      ['dbg-errors', 'There are eight red messages. Which one do you read first?', null, ['The first one', 'The last one', 'The longest one'], 'The later ones are often only a result of the first one.'],
+      ['dbg-console', 'Which log tells you the most?', null, ['console.log({ price })', 'console.log(price)', 'console.log("here")'], 'It shows the name and the value. For text, you also see the quotes.'],
+      ['dbg-breakpoints', 'The program is paused. What does Step over do?', null, ['It runs this line and stops at the next one', 'It goes inside the function in this line', 'It lets the program run to the end'], 'Step into goes inside. Resume lets the program go on.'],
+      ['dbg-breakpoints', 'A loop goes wrong only in round 50. What helps most?', null, ['A breakpoint with a condition', 'A console.log in the loop', 'A reload of the page'], 'With i === 50 as the condition, the program stops only in this round.'],
+      ['dbg-elements', 'In the Elements tab, a style has a line through it. What does it mean?', null, ['Another rule has won', 'The style is misspelled in every case', 'The browser is too old'], 'Several rules set the same thing. The strongest one counts.'],
+    ],
+    task: {
+      title: 'Find three bugs', env: 'web',
+      task: 'The function `bill(items)` should return the sum of price times quantity, plus 40 for delivery if the sum is below 500. An empty bill costs 0. There are three bugs. Print the values, find the bugs and correct them.',
+      starter: `function bill(items) {\n  let sum = 0;\n  for (const item of items) {\n    sum = item.price * item.qty;\n  }\n  if (sum = 0) return 0;\n  const delivery = sum > 500 ? 40 : 0;\n  return sum + delivery;\n}\n\nconsole.log(bill([{ price: 100, qty: 2 }, { price: 50, qty: 1 }]));`,
+      solution: `function bill(items) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price * item.qty;\n  }\n  if (sum === 0) return 0;\n  const delivery = sum < 500 ? 40 : 0;\n  return sum + delivery;\n}\n\nconsole.log(bill([{ price: 100, qty: 2 }, { price: 50, qty: 1 }]));`,
+      tests: [['Two items cost 290', 'bill([{ price: 100, qty: 2 }, { price: 50, qty: 1 }]) === 290'], ['600 has no delivery cost', 'bill([{ price: 300, qty: 2 }]) === 600'], ['An empty bill costs 0', 'bill([]) === 0']],
+    },
+  },
+  errors: {
+    min: 20,
+    questions: [
+      ['dbg-network', 'A form does not save. Which tab of the request shows what you sent?', null, ['Payload', 'Preview', 'Timing'], 'Payload is what goes out. Preview and Response are what comes back.'],
+      ['dbg-network', 'What does the status 401 mean?', null, ['The server does not know who you are', 'There is nothing at this address', 'The server is broken'], 'Sign in and send your key. 404 means not found, and 500 means that the server broke.'],
+      ['dbg-requests', 'The server answers with 500. What happens here?', `try {\n  const res = await fetch("/api/cart");\n  console.log("A");\n} catch {\n  console.log("B");\n}`, ['It prints A', 'It prints B', 'It prints nothing'], 'An answer has arrived, so fetch does not throw. You must check res.ok yourself.'],
+      ['dbg-requests', 'res.json() says: Unexpected token \'<\'. What did the server send?', null, ['A web page instead of data', 'An empty answer', 'Data that is too long'], 'Web pages begin with <. Often, the address is wrong.'],
+      ['dbg-react-tools', 'A component shows a wrong price, and its prop is already wrong. Where do you look?', null, ['In the parent', 'In the CSS', 'In package.json'], 'The parent hands over the props. Go up until the value is right.'],
+      ['dbg-js-errors', 'What does this print?', `const user = {};\nconsole.log(user.address?.city ?? "Unknown");`, ['Unknown', 'undefined', 'An error'], '?. stops quietly at the missing address, and ?? gives the second choice.'],
+      ['dbg-react-errors', 'Why does React say “Too many re-renders”?', `<button onClick={setOpen(true)}>Open</button>`, ['setOpen runs while drawing', 'The button has no key', 'true is not allowed as state'], 'With brackets, the function runs at once and changes the state again and again. Write () => setOpen(true).'],
+      ['dbg-react-errors', 'Which line shows a user without an error?', null, ['<p>{user.name}</p>', '<p>{user}</p>', '<p>user.name</p>'], 'React cannot show a whole object. Without braces, the text itself appears.'],
+    ],
+    task: {
+      title: 'Load safely', env: 'web', runner: 'js',
+      task: 'Write `loadName(url)`. It returns the name from the answer. If the status is bad, it returns `"Error 404"` with the real number. If the answer has no name, it returns `"No name"`. A pretend server answers at `/api/user`.',
+      starter: `async function loadName(url) {\n  const res = await fetch(url);\n  const data = await res.json();\n  return data.name;\n}\n\nloadName("/api/user").then(name => console.log(name));`,
+      solution: `async function loadName(url) {\n  const res = await fetch(url);\n  if (!res.ok) return "Error " + res.status;\n  const data = await res.json();\n  return data?.name ?? "No name";\n}\n\nloadName("/api/user").then(name => console.log(name));`,
+      tests: [['/api/user gives Asha', '(await loadName("/api/user")) === "Asha"'], ['A wrong address gives Error 404', '(await loadName("/api/nothing")) === "Error 404"'], ['A broken server gives Error 500', '(await loadName("/api/cart")) === "Error 500"'], ['An answer without a name gives “No name”', '(await loadName("/api/empty")) === "No name"']],
+    },
+  },
+  libraries: {
+    min: 20,
+    questions: [
+      ['dbg-silent', 'You click, but the list on the screen stays old. Why?', `list.push("Tea");\nsetList(list);`, ['It is still the same list, so React sees nothing new', 'push does not work in React', 'setList needs brackets'], 'React compares the addresses. Write setList([...list, "Tea"]).'],
+      ['dbg-silent', 'Two searches run at once, and the older answer arrives last. What is on the screen?', null, ['The older result', 'The newer result', 'Both results'], 'The last answer wins. So stop the old request when a new one begins.'],
+      ['dbg-build', 'Vite says: Failed to resolve import "axios". What do you do?', null, ['npm install axios', 'Restart the computer', 'Delete package.json'], 'The package is not in node_modules.'],
+      ['dbg-build', 'Which setting can your React code read in a Vite project?', null, ['import.meta.env.VITE_API_URL', 'process.env.API_URL', 'import.meta.env.SECRET'], 'Only names that begin with VITE_ arrive in the app. So never put secrets there.'],
+      ['dbg-libraries', 'For which job do you need a library most?', null, ['Dates in many time zones', 'Copying a list', 'Opening and closing a menu'], 'Time zones have many special cases. The other two are one line of code.'],
+      ['dbg-libraries', 'What is a good sign before you install a package?', null, ['It fits your React version and is looked after', 'It has a nice name', 'It has the most files'], 'Look at the last version, the guide, and the peerDependencies.'],
+      ['dbg-stack', 'Which library loads, stores and refreshes data from a server?', null, ['TanStack Query', 'React Hook Form', 'Tailwind CSS'], 'React Hook Form is for forms, and Tailwind CSS is for the look.'],
+      ['dbg-prevent', 'You have corrected a bug. What do you do next?', null, ['Write a test for it', 'Delete the tests', 'Add !important'], 'Then the same bug cannot come back without you noticing it.'],
+    ],
+    task: {
+      title: 'A page with three bugs', runner: 'react',
+      task: 'The page should show the list, and `Add` should add `Tea 3`, `Tea 4` and so on. Below it, `Total: 2` shows the real number of items. Find the three bugs and correct them. The console must stay empty.',
+      starter: `import { useState } from "react";\n\nexport default function App() {\n  const [items, setItems] = useState(["Tea 1", "Tea 2"]);\n  const [total, setTotal] = useState(items.length);\n\n  function add() {\n    items.push("Tea " + (items.length + 1));\n    setItems(items);\n  }\n\n  return (\n    <div>\n      <button onClick={add}>Add</button>\n      <ul>{items.map(item => <li>{item}</li>)}</ul>\n      <p>Total: {total}</p>\n    </div>\n  );\n}`,
+      solution: `import { useState } from "react";\n\nexport default function App() {\n  const [items, setItems] = useState(["Tea 1", "Tea 2"]);\n\n  function add() {\n    setItems([...items, "Tea " + (items.length + 1)]);\n  }\n\n  return (\n    <div>\n      <button onClick={add}>Add</button>\n      <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>\n      <p>Total: {items.length}</p>\n    </div>\n  );\n}`,
+      tests: [['One click shows Tea 3', '(async () => { const s = await render(<App />); await s.click("Add"); return s.has("Tea 3"); })()'], ['The total follows', '(async () => { const s = await render(<App />); await s.click("Add"); await s.click("Add"); return s.has("Total: 4"); })()'], ['There is no message in the console', 'logs.length === 0']],
+    },
+  },
+};
